@@ -35,7 +35,7 @@ The test configuration uses `/usr/bin/chromium` when available and otherwise the
 The existing Resend integration has been migrated to `app/api/contact/route.ts`. Set these in the hosting provider's secure environment configuration (or an ignored `.env.local` file):
 
 - `RESEND_API_KEY`: Resend API credential.
-- `CONTACT_TO_EMAIL`: actual destination inbox; set this to `info@aw-re.com` in hosting settings for company enquiries.
+- `CONTACT_TO_EMAIL`: destination for company enquiries; set this to `support@aw-re.com` in hosting settings.
 - `CONTACT_FROM_EMAIL`: a sender on your verified Resend domain.
 - `CONTACT_SUBJECT_PREFIX`: optional enquiry subject prefix.
 
