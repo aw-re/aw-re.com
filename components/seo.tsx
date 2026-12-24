@@ -1,6 +1,6 @@
 import { companyContact } from "@/data/contact";
 import { developerProfile, developerProfilePath } from "@/data/developer-profile";
-import { t, tr, type Locale } from "@/data/site";
+import { services, t, tr, type Locale } from "@/data/site";
 import { arabicBrandName, brandName, defaultDescription } from "@/lib/metadata";
 import { locales, publicUrl, siteOrigin } from "@/lib/site-urls";
 
@@ -33,12 +33,30 @@ export function SiteSchema({ locale }: { locale: Locale }) {
           logo: `${siteOrigin}/icons/aw-re-512.png`,
           email: companyContact.email,
           telephone: companyContact.phone,
+          contactPoint: {
+            "@type": "ContactPoint",
+            contactType: "customer enquiries",
+            email: companyContact.email,
+            telephone: companyContact.phone,
+            availableLanguage: locales,
+          },
           address: {
             "@type": "PostalAddress",
             addressLocality: tr(locale, "Sana’a", "صنعاء"),
             addressCountry: "YE",
           },
           sameAs: ["https://github.com/aw-re"],
+          hasOfferCatalog: {
+            "@type": "OfferCatalog",
+            name: tr(locale, "Technology services", "الخدمات التقنية"),
+            itemListElement: services.map((s) => ({
+              "@type": "Service",
+              name: t(locale, s.name),
+              description: t(locale, s.description),
+              url: publicUrl(locale, `/services/${s.slug}`),
+              provider: { "@id": organizationId },
+            })),
+          },
         },
         {
           "@type": "WebSite",

@@ -22,6 +22,7 @@ export const indexablePaths = [
   "/projects",
   "/about",
   "/contact",
+  "/terms",
   ...services.map(({ slug }) => servicePath(slug)),
   ...projects.map(({ slug }) => projectPath(slug)),
 ];

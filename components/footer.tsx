@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Locale, navigation, tr } from "@/data/site";
 import { Logo, Socials } from "./ui";
+import { companyContact } from "@/data/contact";
 export default function Footer({ locale }: { locale: Locale }) {
   return (
     <footer className="site-footer">
@@ -37,6 +38,9 @@ export default function Footer({ locale }: { locale: Locale }) {
                 {tr(locale, en, ar)}
               </Link>
             ))}
+            <Link href={`/${locale}/terms`}>{tr(locale, "Terms & privacy", "الشروط والخصوصية")}</Link>
+            <a href={`mailto:${companyContact.email}`}>{companyContact.email}</a>
+            <a href={`tel:${companyContact.phone}`}><span dir="ltr">{companyContact.phoneDisplay}</span></a>
           </nav>
           <Socials locale={locale} />
         </div>

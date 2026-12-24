@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { prefersMarkdown } from "@/lib/accept";
 
 /**
  * Multi-app subdomain router hosted directly inside aw-re.com (zero extra hosting slots).
@@ -38,8 +39,20 @@ export function proxy(request: NextRequest) {
     return NextResponse.next();
   }
 
-  if (request.nextUrl.pathname === "/") {
-    return NextResponse.redirect(new URL("/en", request.url), 308);
+  const pathname = request.nextUrl.pathname;
+  if (pathname === "/" || pathname === "/en" || pathname === "/ar") {
+    const locale = pathname === "/ar" ? "ar" : "en";
+    const url = request.nextUrl.clone();
+    if (prefersMarkdown(request.headers.get("accept") ?? "")) {
+      url.pathname = "/api/markdown";
+      url.searchParams.set("locale", locale);
+    } else if (pathname === "/") {
+      url.pathname = "/en";
+    }
+    const response = url.pathname === pathname ? NextResponse.next() : NextResponse.rewrite(url);
+    response.headers.set("Link", '</llms.txt>; rel="describedby"; type="text/plain", </api/markdown?locale=' + locale + '>; rel="alternate"; type="text/markdown"');
+    response.headers.set("Vary", "Accept, RSC, Next-Router-State-Tree, Next-Router-Prefetch, Next-Router-Segment-Prefetch");
+    return response;
   }
   return NextResponse.next();
 }

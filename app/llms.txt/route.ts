@@ -1,4 +1,5 @@
 import { serviceDetails } from "@/data/service-details";
+import { companyContact } from "@/data/contact";
 import { developerProfile, developerProfilePath } from "@/data/developer-profile";
 import { projects, services, t, tr, type Locale } from "@/data/site";
 import { defaultDescription } from "@/lib/metadata";
@@ -10,6 +11,9 @@ function linksFor(locale: Locale) {
   return [
     `## ${tr(locale, "English resources", "مصادر باللغة العربية")}`,
     "",
+    `- [${tr(locale, "Terms and privacy", "الشروط والخصوصية")}](${publicUrl(locale, "/terms")})`,
+    `- Email: [${companyContact.email}](mailto:${companyContact.email})`,
+    `- Phone: [${companyContact.phone}](tel:${companyContact.phone})`,
     `- [${tr(locale, "About AW-RE Tech", "عن أوري تك")}](${publicUrl(locale, "/about")})`,
     `- [${t(locale, developerProfile.name)}](${publicUrl(locale, developerProfilePath)}): ${t(locale, developerProfile.role)}. ${t(locale, developerProfile.bio)}`,
     ...services.map(({ slug }) => {

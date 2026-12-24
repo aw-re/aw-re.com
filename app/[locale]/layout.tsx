@@ -7,6 +7,7 @@ import "@fontsource/ibm-plex-sans-arabic/700.css";
 import "../globals.css";
 import Header from "@/components/header";
 import Footer from "@/components/footer";
+import WebMCP from "@/components/webmcp";
 import { getLocale } from "@/lib/locale";
 import { tr } from "@/data/site";
 import { SiteSchema } from "@/components/seo";
@@ -58,6 +59,7 @@ export default async function LocaleLayout({
         <main id="main">{children}</main>
         <Footer locale={locale} />
         <SiteSchema locale={locale} />
+        <WebMCP />
       </body>
     </html>
   );
