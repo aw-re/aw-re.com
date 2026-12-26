@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { Globe, Menu, X, ArrowRight, ChevronDown } from "lucide-react";
+import { Menu, X, ArrowRight } from "lucide-react";
 import { Locale, navigation, tr, copy, t } from "@/data/site";
 import { Logo } from "./ui";
 export default function Header({ locale }: { locale: Locale }) {
@@ -84,9 +84,9 @@ export default function Header({ locale }: { locale: Locale }) {
             lang={other}
             aria-label={tr(locale, "Switch to Arabic", "Switch to English")}
           >
-            <Globe size={16} />
-            <span>{locale === "en" ? "EN" : "AR"}</span>
-            <ChevronDown size={12} />
+
+            <span>{locale === "en" ? "عربي" : "EN"}</span>
+
           </Link>
           <Link href={`/${locale}/contact`} className="button header-cta">
             {t(locale, copy.start)}

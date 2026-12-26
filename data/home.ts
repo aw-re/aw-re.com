@@ -1,12 +1,12 @@
 export const homeCopy = {
-  heroTitle: ["Smarter systems", "أنظمة رقمية أذكى"],
+  heroTitle: ["Smarter\nsystems.", "أنظمة رقمية\nأذكى."],
   hero: [
-    "AW-RE Tech builds custom software, AI automation and data systems for businesses from Sana’a, Yemen.",
+    "We build custom software, automate workflows with AI, and turn business data into clear decisions.",
     "أوري تك شركة تقنية من صنعاء، اليمن. نطوّر البرمجيات المخصصة وأتمتة الأعمال بالذكاء الاصطناعي وأنظمة البيانات.",
   ],
   servicesTitle: [
-    "The right expertise. A clear direction.",
-    "خبرة متكاملة. رؤية واضحة.",
+    "What we do.",
+    "ماذا نقدّم؟",
   ],
   workTitle: ["A closer look at our work.", "لمحة عن أعمالنا."],
   closingTitle: [

@@ -2,7 +2,6 @@ import Link from "next/link";
 import Image from "next/image";
 import wordmark from "@/public/brand/aw-re-tech.png";
 import {
-  ArrowRight,
   ArrowUpRight,
   CodeXml,
   Bot,
@@ -50,7 +49,7 @@ export function Logo({
         className="logo-image"
         priority={priority}
         sizes="(max-width: 640px) 155px, 215px"
-        quality={90}
+        quality={75}
       />
     </span>
   );
@@ -72,7 +71,7 @@ export function Button({
       className={`button ${secondary ? "button-secondary" : ""} ${className}`}
     >
       {children}
-      <ArrowRight size={17} className="direction-arrow" />
+      <ArrowUpRight size={17} className="direction-arrow" />
     </Link>
   );
 }
