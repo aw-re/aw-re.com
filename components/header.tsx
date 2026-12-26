@@ -19,6 +19,11 @@ export default function Header({ locale }: { locale: Locale }) {
   }, []);
   useEffect(() => {
     if (!open) return;
+    const desktop = window.matchMedia("(min-width: 641px)");
+    const closeOnResize = () => {
+      if (desktop.matches) setOpen(false);
+    };
+    desktop.addEventListener("change", closeOnResize);
     const previous = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     const onKey = (e: KeyboardEvent) => {
@@ -44,6 +49,7 @@ export default function Header({ locale }: { locale: Locale }) {
     };
     document.addEventListener("keydown", onKey);
     return () => {
+      desktop.removeEventListener("change", closeOnResize);
       document.body.style.overflow = previous;
       document.removeEventListener("keydown", onKey);
     };
@@ -119,6 +125,7 @@ export default function Header({ locale }: { locale: Locale }) {
             <Link
               key={url}
               href={`/${locale}${url}`}
+              aria-current={pathname === `/${locale}${url}` ? "page" : undefined}
               onClick={() => setOpen(false)}
             >
               <span>0{i + 1}</span>
@@ -132,7 +139,7 @@ export default function Header({ locale }: { locale: Locale }) {
             onClick={() => setOpen(false)}
           >
             {t(locale, copy.start)}
-            <ArrowRight size={17} />
+            <ArrowRight size={17} className="direction-arrow" />
           </Link>
         </nav>
       )}

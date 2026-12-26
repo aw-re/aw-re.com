@@ -3120,3 +3120,72 @@ html:lang(en) :is(.page-hero h1, .section-header h2) { letter-spacing: -.045em; 
 .field input, .field select, .field textarea { font-size: 16px; }
 .site-footer :focus-visible { outline-color: white; }
 :focus-visible { outline-color: #111; }
+@media (max-width: 640px) {
+  .menu-toggle, .language-switch, .socials a, .footer-nav a, .contact-details a {
+    min-height: 44px;
+    min-width: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+  .language-switch, .socials a, .menu-toggle { justify-content: center; }
+  .header-actions { gap: 10px; }
+  .mobile-nav { overscroll-behavior: contain; padding-bottom: calc(32px + env(safe-area-inset-bottom)); }
+  .mobile-nav a[aria-current] > span { background: var(--accent); padding-inline: 4px; }
+  .mobile-nav > a:not(.button) { padding-block: 15px; font-size: 23px; }
+  .footer-nav { gap: 2px 20px; font-size: 14px; }
+  .socials { gap: 10px; margin-top: 14px; }
+  .page-hero h1, .case-content h2, .project-title h3 { text-wrap: balance; overflow-wrap: anywhere; }
+  .page-hero > p, .case-content p, .service-guide p, .service-detail-main > p,
+  .about-story p, .about-profile-bio, .contact-intro > p, .cta-inner p,
+  .project-card p, .pillar p, .process-list p, .service-guide-list, .case-disclosure p {
+    font-size: 16px;
+    line-height: 1.65;
+  }
+  html[dir="rtl"] main p { line-height: 1.85; }
+  html[dir="rtl"] main :is(h2,h3) { line-height: 1.4; }
+  .field label, .form-subheading, .form-footer p, .projects-note, .visual-note,
+  .contact-aside-note, .tags li, .field-error { font-size: 14px; }
+  .project-title h3, .process-list h3, .pillar h3 { font-size: 20px; }
+  .project-category, .eyebrow { font-size: 12px; }
+  .service-guide-links a, .back-link { display: inline-flex; align-items: center; min-height: 44px; }
+  .button:not(.header-cta) { white-space: normal; min-height: 48px; font-size: 15px; }
+  .field :is(input,textarea,select) { scroll-margin-block: 100px; }
+}
+@media (max-width: 440px) {
+  .capabilities ul { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .mobile-nav, .page-hero h1, .project-detail-hero h1 {
+    animation: rise-in .42s var(--ease);
+  }
+  .mobile-nav > a { animation: rise-in .32s var(--ease) backwards; }
+  .mobile-nav > a:nth-child(2) { animation-delay: 40ms; }
+  .mobile-nav > a:nth-child(3) { animation-delay: 80ms; }
+  .mobile-nav > a:nth-child(4) { animation-delay: 120ms; }
+  .mobile-nav > a:nth-child(5) { animation-delay: 160ms; }
+  .page-hero-line { animation: extend-rule .55s var(--ease) both; }
+  :is(.button,.menu-toggle,.home-service,.home-work-card):active { scale: .98; }
+  :is(.button,.menu-toggle,.home-service,.home-work-card) { transition-property: background-color, color, border-color, transform, scale; transition-duration: .2s; }
+  @media (hover: hover) {
+    :is(.button,.home-text-link,.project-title,.home-work-caption,.home-service-title) svg {
+      transition: translate .25s var(--ease);
+    }
+    :is(.button,.home-text-link,.project-card,.home-work-card,.home-service):hover svg { translate: 3px -2px; }
+    [dir="rtl"] :is(.button,.home-text-link,.project-card,.home-work-card,.home-service):hover svg { translate: -3px -2px; }
+  }
+  @supports (animation-timeline: view()) {
+    :is(.service-detail, .project-card, .home-work-card, .section-header, .case-content, .service-guide-section, .about-profile-grid, .cta-inner, .home-closing-copy) {
+      animation: rise-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 100px;
+    }
+  }
+}
+@keyframes rise-in {
+  from { opacity: .35; translate: 0 14px; }
+  to { opacity: 1; translate: 0 0; }
+}
+@keyframes extend-rule {
+  from { scale: .3 1; }
+  to { scale: 1; }
+}

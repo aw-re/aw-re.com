@@ -569,14 +569,23 @@ html[dir="rtl"] .studio-label { letter-spacing: 0; font-size: 15px; }
 @media (prefers-reduced-motion: no-preference) {
   .home-hero h1 { animation: enter-title .65s var(--ease); }
   .upper-plate { transition: transform .55s var(--ease); }
-  .system-art:hover .upper-plate { transform: translateY(-14px); }
+  .system-art { animation: assemble .8s var(--ease); }
+  @media (hover: hover) {
+    .system-art:hover .upper-plate { transform: translateY(-14px); }
+  }
   @supports (animation-timeline: view()) {
-    .home-section-heading, .home-service {
-      animation: enter-title linear both;
+    .upper-plate {
+      animation: lift-plate linear both;
       animation-timeline: view();
-      animation-range: entry 0% entry 55%;
+      animation-range: exit 0% exit 80%;
     }
   }
+}
+@keyframes assemble {
+  from { opacity: 0; transform: translateY(18px) scale(.965); }
+}
+@keyframes lift-plate {
+  to { translate: 0 -30px; }
 }
 @keyframes enter-title {
   from { opacity: 0; transform: translateY(14px); }
@@ -587,3 +596,31 @@ html[lang="ar"] .homepage :is(h2,h3,.home-kicker) {
   line-height: 1.35;
 }
 .homepage .home-service:hover .home-service-title { color: var(--text); }
+
+@media (max-width: 640px) {
+  .homepage .hero-buttons .button { font-size: 14px; min-height: 48px; }
+  .homepage .hero-buttons { gap: 8px 18px; }
+  .homepage .home-text-link, .homepage .home-email { min-height: 44px; }
+  .homepage .home-service-index { margin-bottom: 14px; }
+  .homepage .home-service { padding-block: 18px 4px; }
+  .homepage .home-service > p { max-width: none; line-height: 1.55; }
+  .homepage .home-service-title svg { width: 20px; height: 20px; }
+  .homepage .home-work-caption h3 { line-height: 1.28; }
+  .homepage .home-closing-actions { flex-wrap: wrap; gap: 10px 20px; }
+}
+@media (max-width: 480px) {
+  .homepage .home-services-grid { grid-template-columns: 1fr; gap: 24px; }
+  .homepage .home-service {
+    display: grid;
+    grid-template-columns: 32px 1fr;
+    align-items: baseline;
+  }
+  .homepage .home-service > p { grid-column: 2; margin-top: 7px; }
+  .homepage .home-service-index { margin: 0; }
+  .homepage .home-service h3 { font-size: 21px; }
+  .homepage .home-hero h1 { font-size: 18vw; }
+}
+@media (max-width: 370px) {
+  .homepage .hero-buttons { display: grid; grid-template-columns: 1fr; }
+  .homepage .hero-buttons .home-secondary-action { justify-self: start; }
+}
